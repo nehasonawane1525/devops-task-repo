@@ -8,7 +8,7 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("orders-service")
 
 ORDERS = [
-    {"id": 1001, "item": "SMS bundle 10k", "status": "shipped"},
+    {"id": 1001, "item": "SMS 1 bundle 10k", "status": "shipped"},
     {"id": 1002, "item": "WhatsApp template pack", "status": "processing"},
     {"id": 1003, "item": "Voice minutes 5k", "status": "pending"},
 ]
