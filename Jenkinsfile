@@ -14,10 +14,21 @@ pipeline {
         }
 
         stage('Test') {
-            steps {
-                echo 'TODO: create a virtualenv, install app/requirements-dev.txt, run flake8 and pytest'
-            }
-        }
+    steps {
+        sh '''
+           python3 -m venv .venv && . .venv/bin/activate
+           
+            pip install --upgrade pip
+            pip install -r app/requirements-dev.txt
+
+            echo "Running Flake8..."
+            flake8 app/
+
+            echo "Running Pytest..."
+            pytest
+        '''
+    }
+}
 
         stage('Build') {
             steps {
