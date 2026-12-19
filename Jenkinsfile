@@ -2,8 +2,9 @@ pipeline {
     agent any
 
     environment {
+        AWS_ACCOUNT_ID="194493795008"
+        IMAGE_REPO_NAME="orders-service-app"
         AWS_REGION            = 'us-east-1'
-        IMAGE_NAME            = 'orders-service'
     }
 
     stages {
@@ -31,13 +32,22 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'docker build -t ${IMAGE_NAME}:${GIT_COMMIT} .'
+                sh "docker build -t ${IMAGE_REPO_NAME}:${GIT_COMMIT} ."
             }
         }
 
         stage('Push') {
             steps {
-                echo 'TODO: log in to ECR and push the image'
+                echo "Logging into AWS ECR"
+                sh "aws ecr get-login-password - region ${AWS_REGION} | docker login - username AWS - password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+                
+                echo "Tagging the image"
+
+                sh "docker ${IMAGE_REPO_NAME}:${GIT_COMMIT} ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
+
+                echo "Pushing Image to the ECR Repository"
+
+                 sh "docker push ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
             }
         }
     }
