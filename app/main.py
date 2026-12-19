@@ -18,12 +18,13 @@ ORDERS = [
 def health():
     return jsonify(status="ok"), 200
 
+
 @app.route("/orders")
 def orders():
     log.info("orders requested count=%d", len(ORDERS))
     return jsonify(orders=ORDERS), 200
 
-
+    
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
     app.run(host="0.0.0.0", port=port, debug=True)
