@@ -48,7 +48,7 @@ pipeline {
                 
                 echo "Tagging the image"
 
-                sh "docker ${IMAGE_REPO_NAME}:${GIT_COMMIT} ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
+                sh "docker tag ${IMAGE_REPO_NAME}:${GIT_COMMIT} ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
 
                 echo "Pushing Image to the ECR Repository"
 
