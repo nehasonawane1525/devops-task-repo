@@ -18,7 +18,7 @@ pipeline {
         sh '''
             python3 -m venv .venv && . .venv/bin/activate
 
-            pip install -r requirements.txt -r requirements-dev.txt
+            pip install -r app/requirements.txt -r app/requirements-dev.txt
 
             echo "Running Flake8..."
             flake8 app/
