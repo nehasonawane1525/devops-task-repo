@@ -39,7 +39,8 @@ pipeline {
         stage('Push') {
             steps {
 
-                withAWS(region: "${AWS_REGION}", credentials:'ecr-repo-access')
+                withCredentials([region: "${AWS_REGION}", credentials:'ecr-repo-access'])
+            
                 echo "Logging into AWS ECR"
                 sh "aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
                 
