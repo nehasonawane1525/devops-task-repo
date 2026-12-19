@@ -39,12 +39,9 @@ pipeline {
         stage('Push') {
             steps {
 
-                echo "Connecting to aws"
-
-                  withCredentials([
-            [$class: 'AmazonWebServicesCredentialsBinding',
-             credentialsId: 'ecr-repo-access']
-        ])
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'ecr-repo-access']])
+                { 
+                    sh 'aws sts get-caller-identity'
 
                 echo "Logging into AWS ECR"
                 sh "aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
@@ -56,7 +53,7 @@ pipeline {
                 echo "Pushing Image to the ECR Repository"
 
                  sh "docker push ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
-            }
+            }}
         }
     }
 }
