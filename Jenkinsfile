@@ -39,6 +39,8 @@ pipeline {
         stage('Push') {
             steps {
 
+                echo "Connecting to aws"
+
                 withAWS(credentials: 'ecr-repo-access', region: "${AWS_REGION}")
             
                 echo "Logging into AWS ECR"
