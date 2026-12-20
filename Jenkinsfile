@@ -4,7 +4,10 @@ pipeline {
     environment {
         AWS_ACCOUNT_ID="194493795008"
         IMAGE_REPO_NAME="orders-service-app"
-        AWS_REGION            = 'us-east-1'
+        EC2_INSTANCE_ID = 'i-057319247076e93ad'
+        AWS_REGION      = 'us-east-1'
+        APP_PORT = '5000'
+        IMAGE_URI = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
     }
 
     stages {
@@ -15,6 +18,14 @@ pipeline {
         }
 
         stage('Test') {
+            when {
+                anyOf {
+                    changeset "app/**"
+                    changeset "tests/**"
+                    changeset "Dockerfile"
+                }
+            }
+
     steps {
         sh '''
             python3 -m venv .venv && . .venv/bin/activate
@@ -31,12 +42,30 @@ pipeline {
 }
 
         stage('Build') {
+            when {
+                anyOf {
+                    changeset "app/**"
+                    changeset "tests/**"
+                    changeset "Dockerfile"
+                }
+            }
+
             steps {
                 sh "docker build -t ${IMAGE_REPO_NAME}:${GIT_COMMIT} ."
             }
         }
 
         stage('Push') {
+            {
+                when {
+                anyOf {
+                    changeset "app/**"
+                    changeset "tests/**"
+                    changeset "Dockerfile"
+                }
+            }
+
+            }
             steps {
 
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'ecr-repo-access']])
@@ -44,7 +73,7 @@ pipeline {
                     sh 'aws sts get-caller-identity'
 
                 echo "Logging into AWS ECR"
-                sh "aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+                sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
                 
                 echo "Tagging the image"
 
@@ -55,5 +84,45 @@ pipeline {
                  sh "docker push ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
             }}
         }
+
+        stage('Deploy'){
+            {
+                when {
+                anyOf {
+                    changeset "app/**"
+                    changeset "tests/**"
+                    changeset "Dockerfile"
+                }
+            }
+
+        }
+
+        steps {
+
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'ecr-repo-access']])
+                { 
+               
+               sh '''
+                aws ssm send-command \
+                  --instance-ids "${EC2_INSTANCE_ID}" \
+                  --document-name "AWS-RunShellScript" \
+                  --parameters 'commands=[
+                    "aws ecr get-login-password --region '"${AWS_REGION}"' | docker login --username AWS --password-stdin '"${AWS_ACCOUNT_ID}".dkr.ecr."${AWS_REGION}".amazonaws.com'",
+                    "docker pull '"${IMAGE_URI}"'",
+                    "docker stop '"${IMAGE_REPO_NAME}"' || true",
+                    "docker rm -f '"${IMAGE_REPO_NAME}"' || true",
+                    "docker run -d --name '"${IMAGE_REPO_NAME}"' --restart unless-stopped -p '"{APP_PORT}"':'"{APP_PORT}"' '"${IMAGE_URI}"'"
+                  ]'
+
+                echo "Deployment command sent to EC2."
+
+                echo "Health Check URL: http://${EC2_PUBLIC_IP}/health"
+                echo "Application orders URL: http://${EC2_PUBLIC_IP}/orders"
+            '''
+                
+            }}
+
+
+
     }
 }

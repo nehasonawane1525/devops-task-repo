@@ -84,6 +84,14 @@ resource "aws_iam_role_policy" "cloudwatch_logs" {
   })
 }
 
+# IAM Policy to allow EC2 to communicate with AWS Systems Manager
+
+resource "aws_iam_role_policy_attachment" "ssm" {
+  role = aws_iam_role.app.name
+
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
 
 #IAM Instance Profile
 

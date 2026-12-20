@@ -12,7 +12,7 @@ terraform {
 }
 
 provider "aws" {
-  region = var.aws_region
+
 }
 
 
@@ -66,15 +66,7 @@ resource "aws_security_group" "app" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  # SSH restricted to your public IP
-  ingress {
-    description = "SSH from administrator IP only"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
+ 
   # Outbound traffic
   egress {
     from_port   = 0
@@ -108,6 +100,7 @@ resource "aws_instance" "app" {
   depends_on = [
     aws_iam_role_policy.ecr_pull,
     aws_iam_role_policy.cloudwatch_logs,
+    aws_iam_role_policy_attachment.ssm,
     aws_iam_instance_profile.app,
     aws_cloudwatch_log_group.orders_logs
   ]
