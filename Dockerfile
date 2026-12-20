@@ -7,10 +7,13 @@ COPY . .
 
 RUN pip install --upgrade pip && pip install --no-cache-dir --default-timeout=60 -r app/requirements.txt 
 
-FROM python:3.12.8-slim AS production
+FROM python:3.12.8-slim AS runtime
 
 #set work directory
 WORKDIR /app
+
+# Copy installed Python packages
+COPY --from=build /usr/local /usr/local
 
 COPY --from=build /app .
 
