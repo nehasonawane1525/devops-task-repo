@@ -5,7 +5,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN pip install --no-cache-dir -r app/requirements.txt 
+RUN pip install --upgrade pip && pip install --no-cache-dir --default-timeout=60 -r app/requirements.txt 
 
 #set work directory
 WORKDIR /app
