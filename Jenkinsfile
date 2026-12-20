@@ -7,7 +7,6 @@ pipeline {
         EC2_INSTANCE_ID = 'i-057319247076e93ad'
         AWS_REGION      = 'us-east-1'
         APP_PORT = '5000'
-        IMAGE_URI = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${IMAGE_REPO_NAME}:${GIT_COMMIT}"
     }
 
     stages {
@@ -114,4 +113,5 @@ pipeline {
                 
             }}
 
+    }
     }
