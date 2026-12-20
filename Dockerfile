@@ -8,9 +8,8 @@ RUN pip install --no-cache-dir -r app/requirements.txt
 
 
 # create and set non-root USER
-RUN addgroup -g 1001 appuser && \
-    adduser -S -u 1001 -G appuser appuser
-RUN chown -R appuser:appuser /usr/src/app && chmod 755 /usr/src/app
+RUN groupadd --gid 1001 appuser && \
+    useradd --uid 1001 --gid appuser --no-create-home --shell /usr/sbin/nologin appuser
 
 USER appuser
 
