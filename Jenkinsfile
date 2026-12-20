@@ -56,15 +56,14 @@ pipeline {
         }
 
         stage('Push') {
-            {
+            
                 when {
                 anyOf {
                     changeset "app/**"
                     changeset "tests/**"
                     changeset "Dockerfile"
                 }
-            }
-
+            
             }
             steps {
 
@@ -86,7 +85,6 @@ pipeline {
         }
 
         stage('Deploy'){
-            {
                 when {
                 anyOf {
                     changeset "app/**"
@@ -95,9 +93,7 @@ pipeline {
                 }
             }
 
-        }
-
-        steps {
+            steps {
 
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'ecr-repo-access']])
                 { 
