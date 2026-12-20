@@ -22,6 +22,8 @@ pipeline {
                     changeset "app/**"
                     changeset "tests/**"
                     changeset "Dockerfile"
+                    changeset "Jenkinsfile"
+
                 }
             }
 
@@ -46,6 +48,8 @@ pipeline {
                     changeset "app/**"
                     changeset "tests/**"
                     changeset "Dockerfile"
+                    changeset "Jenkinsfile"
+
                 }
             }
 
@@ -61,6 +65,8 @@ pipeline {
                     changeset "app/**"
                     changeset "tests/**"
                     changeset "Dockerfile"
+                    changeset "Jenkinsfile"
+
                 }
             
             }
@@ -89,6 +95,8 @@ pipeline {
                     changeset "app/**"
                     changeset "tests/**"
                     changeset "Dockerfile"
+                    changeset "Jenkinsfile"
+
                 }
             }
 
