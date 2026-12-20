@@ -111,14 +111,9 @@ pipeline {
                     "docker pull '"${IMAGE_URI}"'",
                     "docker stop '"${IMAGE_REPO_NAME}"' || true",
                     "docker rm -f '"${IMAGE_REPO_NAME}"' || true",
-                    "docker run -d --name '"${IMAGE_REPO_NAME}"' --restart unless-stopped -p '"{APP_PORT}"':'"{APP_PORT}"' '"${IMAGE_URI}"'"
+                    "docker run -d --name '"${IMAGE_REPO_NAME}"' --restart unless-stopped -p '"${APP_PORT}"':'"${APP_PORT}"' '"${IMAGE_URI}"'"
                   ]'
 
-
-                echo "Deploying application to ec2."
-
-                echo "Health Check URL: http://${EC2_PUBLIC_IP}/health"
-                echo "Application orders URL: http://${EC2_PUBLIC_IP}/orders"
             '''
                 
             }}
