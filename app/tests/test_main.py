@@ -21,4 +21,4 @@ def test_orders(client):
     assert r.status_code == 200
     body = r.get_json()
     assert "orders" in body
-    assert len(body["orders"]) == 3
+    assert len(body["orders"]) == 4
