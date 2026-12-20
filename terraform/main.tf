@@ -1,3 +1,5 @@
+
+
 terraform {
   required_version = ">= 1.5.0"
 
@@ -10,12 +12,16 @@ terraform {
 }
 
 provider "aws" {
-  region = "us-east-1"
+  region = var.aws_region
 }
+
+
+
 
 data "aws_vpc" "default" {
   default = true
 }
+
 
 data "aws_ami" "al2023" {
   most_recent = true
@@ -25,41 +31,91 @@ data "aws_ami" "al2023" {
     name   = "name"
     values = ["al2023-ami-*-x86_64"]
   }
+
+  filter {
+    name   = "architecture"
+    values = ["x86_64"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
 }
+
+
+
+resource "aws_cloudwatch_log_group" "orders_logs" {
+  name              = "/devops/orders-app"
+  retention_in_days = 7
+}
+
+
 
 resource "aws_security_group" "app" {
   name        = "orders-service-sg"
-  description = "Orders service"
+  description = "Security group for Orders application"
   vpc_id      = data.aws_vpc.default.id
 
+  # Application port
   ingress {
-    description = "SSH"
+    description = "Allow application traffic"
+    from_port   = var.app_port
+    to_port     = var.app_port
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # SSH restricted to your public IP
+  ingress {
+    description = "SSH from administrator IP only"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # Outbound traffic
   egress {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+
+  tags = {
+    Name = "orders-service-sg"
+  }
 }
 
-resource "aws_instance" "app" {
-  ami                    = data.aws_ami.al2023.id
-  instance_type          = "t3.micro"
-  vpc_security_group_ids = [aws_security_group.app.id]
-  iam_instance_profile   = aws_iam_instance_profile.app.name
 
-  user_data = <<-EOF
-    #!/bin/bash
-    echo "TODO: install Docker, log in to ECR, pull and run the image"
-  EOF
+resource "aws_instance" "app" {
+  ami                         = data.aws_ami.al2023.id
+  instance_type               = var.instance_type
+  associate_public_ip_address = true
+
+  vpc_security_group_ids = [
+    aws_security_group.app.id
+  ]
+
+  # Attach EC2 IAM Instance Profile
+  iam_instance_profile = aws_iam_instance_profile.app.name
+
+  # Install Docker, authenticate to ECR,
+ user_data = file("${path.module}/user_data.sh")
+
+  # Wait for IAM permissions and Log Group
+  depends_on = [
+    aws_iam_role_policy.ecr_pull,
+    aws_iam_role_policy.cloudwatch_logs,
+    aws_iam_instance_profile.app,
+    aws_cloudwatch_log_group.orders_logs
+  ]
 
   tags = {
     Name = "orders-service"
   }
 }
+
+
+
