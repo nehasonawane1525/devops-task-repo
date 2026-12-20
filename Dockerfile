@@ -7,6 +7,8 @@ COPY . .
 
 RUN pip install --upgrade pip && pip install --no-cache-dir --default-timeout=60 -r app/requirements.txt 
 
+FROM python:3.12.8-slim AS production
+
 #set work directory
 WORKDIR /app
 
