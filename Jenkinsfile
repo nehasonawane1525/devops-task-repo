@@ -115,11 +115,12 @@ pipeline {
                     "docker pull '"${AWS_ACCOUNT_ID}"'.dkr.ecr.'"${AWS_REGION}"'.amazonaws.com/'"${IMAGE_REPO_NAME}"':'"${GIT_COMMIT}"'",
                     "docker stop '"${IMAGE_REPO_NAME}"' || true",
                     "docker rm -f '"${IMAGE_REPO_NAME}"' || true",
-                    "docker run -d --name '"${IMAGE_REPO_NAME}"' --restart unless-stopped -p '"${APP_PORT}"':'"${APP_PORT}"' '"${AWS_ACCOUNT_ID}"'.dkr.ecr.'"${AWS_REGION}"'.amazonaws.com/$'"{IMAGE_REPO_NAME}"':'"${GIT_COMMIT}"'"
+                    "docker run -d --name '"${IMAGE_REPO_NAME}"' --restart unless-stopped -p '"${APP_PORT}"':'"${APP_PORT}"' '"${AWS_ACCOUNT_ID}"'.dkr.ecr.'"${AWS_REGION}"'.amazonaws.com/'"${IMAGE_REPO_NAME}"':'"${GIT_COMMIT}"'"
                   ]'
 
+                 
             '''
-                
+                         
             }}
 
     }
