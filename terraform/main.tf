@@ -12,11 +12,12 @@ terraform {
 }
 
 provider "aws" {
-
+   region = var.aws_region
 }
 
-
-
+data "aws_key_pair" "existing" {
+  key_name = "task-key"
+}
 
 data "aws_vpc" "default" {
   default = true
@@ -66,6 +67,15 @@ resource "aws_security_group" "app" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+# SSH access
+ingress {
+  description = "Allow SSH access"
+  from_port   = 22
+  to_port     = 22
+  protocol    = "tcp"
+  cidr_blocks = ["0.0.0.0/0"]
+}
+
  
   # Outbound traffic
   egress {
@@ -85,6 +95,8 @@ resource "aws_instance" "app" {
   ami                         = data.aws_ami.al2023.id
   instance_type               = var.instance_type
   associate_public_ip_address = true
+  key_name = data.aws_key_pair.existing.key_name
+
 
   vpc_security_group_ids = [
     aws_security_group.app.id

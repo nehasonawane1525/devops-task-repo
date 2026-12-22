@@ -1,3 +1,5 @@
+#!/bin/bash
+
 # Update the installed packages on instance
 sudo yum update -y
 
@@ -13,9 +15,7 @@ sudo systemctl enable docker
 # Add ec2-user to the Docker group.
 sudo usermod -a -G docker $USER
 
-# Apply the group membership.
-sudo newgrp docker
-
 #starting  amazon-ssm-agent service
-sudo systemctl restart amazon-ssm-agent
+sudo yum install -y amazon-ssm-agent
+sudo systemctl start amazon-ssm-agent
 sudo systemctl enable amazon-ssm-agent
