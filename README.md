@@ -51,7 +51,7 @@ git push -u origin main
 
 6. Monitor the pipeline stages:
    - Checkout
-   - Lint and unit tests
+   - Tests
    - Docker build
    - Push image to Amazon ECR
    - Deploy application to EC2 using SSM
