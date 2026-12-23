@@ -1,6 +1,6 @@
 # Orders Service
 
-A small Flask service with `GET /health` and `GET /orders`. See the assessment brief for your tasks.
+A small Flask service with `GET /health` and `GET /orders`. 
 
 ## Quick start
 
@@ -26,6 +26,36 @@ Then open http://localhost:8080. This Jenkins is for local use only.
 Replace everything below with your write-up.
 
 ## How to run and deploy
+1.Run Terraform to create AWS infrastructure.
+
+```bash
+cd terraform
+terraform init
+terraform plan
+terraform apply
+
+```
+2. Copy the EC2 instance ID from Terraform output and update the EC2_INSTANCE_ID  in Jenkinsfile variables.
+3. Make the required application code changes.
+4. Commit and push changes to the GitHub main branch using below commands.
+
+```bash
+cd Devops_test/
+git add .
+git commit -m "<Type your message here>"
+git push -u origin main
+
+```
+
+5. Check the Jenkins CI/CD pipeline. It should automatically trigger through the GitHub webhook.
+
+6. Monitor the pipeline stages:
+   - Checkout
+   - Lint and unit tests
+   - Docker build
+   - Push image to Amazon ECR
+   - Deploy application to EC2 using SSM
+7. Once the Jenkins pipeline turns green, access the deployed application using the EC2 public IP and application port provided in Terraform output.
 
 ## Decisions and trade-offs
 

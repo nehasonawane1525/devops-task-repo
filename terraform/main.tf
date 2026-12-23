@@ -1,5 +1,3 @@
-
-
 terraform {
   required_version = ">= 1.5.0"
 
@@ -123,4 +121,49 @@ resource "aws_instance" "app" {
 }
 
 
+# SNS Topic for CPU Alerts
+resource "aws_sns_topic" "cpu_alerts" {
+  name = "orders-service-cpu-alerts"
+}
 
+# Email Subscription
+resource "aws_sns_topic_subscription" "cpu_email" {
+  topic_arn = aws_sns_topic.cpu_alerts.arn
+  protocol  = "email"
+  endpoint  = var.notification_email
+}
+
+# CloudWatch CPU Utilization Alarm
+resource "aws_cloudwatch_metric_alarm" "cpu_high" {
+  alarm_name          = "orders-service-high-cpu"
+ 
+   alarm_description = <<-EOF
+  ALERT: High CPU Utilization Detected!
+
+  Application: Orders Service
+  EC2 Instance: ${aws_instance.app.id}
+  Metric: CPU Utilization
+  Threshold: 80%
+  Action Required: Investigate high CPU usage on the EC2 instance ${aws_instance.app.id}.
+
+  Please check the EC2 instance and identify CPU-intensive processes.
+  EOF
+
+
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  evaluation_periods  = 1
+  period              = 60
+  metric_name         = "CPUUtilization"
+  namespace           = "AWS/EC2"
+  statistic           = "Average"
+  threshold           = 80
+
+  dimensions = {
+    InstanceId = aws_instance.app.id
+  }
+
+  alarm_actions = [
+    aws_sns_topic.cpu_alerts.arn
+  ]
+
+}

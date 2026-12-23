@@ -26,3 +26,10 @@ variable "app_port" {
   type        = number
   default     = 5000
 }
+
+
+variable "notification_email" {
+  description = "Email address for EC2 CPU alerts"
+  type        = string
+
+}

@@ -19,3 +19,7 @@ sudo usermod -a -G docker $USER
 sudo yum install -y amazon-ssm-agent
 sudo systemctl start amazon-ssm-agent
 sudo systemctl enable amazon-ssm-agent
+
+
+#install stress libr
+sudo yum install stress-ng -y
