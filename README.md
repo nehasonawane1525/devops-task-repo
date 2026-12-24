@@ -65,10 +65,10 @@ git push -u origin main
 
 | Decision | Trade-off |
 |---|---|
-| Docker for application deployment | | Requires Docker installation and additional resources. |
+| Docker for application deployment | Requires Docker installation and additional resources. |
 | Terraform for infrastructure provisioning |  Requires Terraform state management. |
-| AWS SSM instead of SSH | | Requires SSM Agent, IAM permissions and connectivity. |
-| CloudWatch and SNS | | Notifications may have evaluation and delivery delays. |
+| AWS SSM instead of SSH | Requires SSM Agent, IAM permissions and connectivity. |
+| CloudWatch and SNS | Notifications may have evaluation and delivery delays. |
 
 ## Issues found in the starter code
 
