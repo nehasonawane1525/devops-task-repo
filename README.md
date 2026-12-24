@@ -4,15 +4,6 @@ A small Flask service with `GET /health` and `GET /orders`.
 
 ## Quick start
 
-Run the tests:
-
-```bash
-cd app
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
-pytest
-```
-
 Start the local Jenkins (first build takes a few minutes):
 
 ```bash
