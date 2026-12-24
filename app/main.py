@@ -11,7 +11,7 @@ ORDERS = [
     {"id": 1001, "item": "SMS 1 bundle 10k", "status": "shipped"},
     {"id": 1002, "item": "WhatsApp template pack", "status": "processing"},
     {"id": 1003, "item": "Voice minutes 5k", "status": "pending"},
-    {"id": 1004, "item": "cloud storage 500gb", "status": "processing"},
+    {"id": 1004, "item": "cloud storage 300gb", "status": "processing"},
 ]
 
 

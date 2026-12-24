@@ -4,7 +4,7 @@ pipeline {
     environment {
         AWS_ACCOUNT_ID="194493795008"
         IMAGE_REPO_NAME="orders-service-app"
-        EC2_INSTANCE_ID = 'i-0b772d6cd542a6df4'
+        EC2_INSTANCE_ID = 'i-03ef0b65e8be7f282'
         AWS_REGION      = 'us-east-1'
         APP_PORT = '5000'
     }
