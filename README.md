@@ -4,6 +4,17 @@ A small Flask service with `GET /health` and `GET /orders`.
 
 ## Quick start
 
+#Run App Locally 
+
+```bash
+cd app
+python3 -m venv .venv  &&. .venv/bin/activate 
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
+python main.py 
+
+```
+
 Start the local Jenkins (first build takes a few minutes):
 
 ```bash
@@ -49,6 +60,15 @@ git push -u origin main
 7. Once the Jenkins pipeline turns green, access the deployed application using the EC2 public IP and application port provided in Terraform output.
 
 ## Decisions and trade-offs
+
+## Key Decisions and Trade-offs
+
+| Decision | Trade-off |
+|---|---|
+| Docker for application deployment | | Requires Docker installation and additional resources. |
+| Terraform for infrastructure provisioning |  Requires Terraform state management. |
+| AWS SSM instead of SSH | | Requires SSM Agent, IAM permissions and connectivity. |
+| CloudWatch and SNS | | Notifications may have evaluation and delivery delays. |
 
 ## Issues found in the starter code
 
@@ -104,4 +124,16 @@ Total AWS Monthly cost : 7.592000 USD +  (0.30 USD + 0.50 USD + 0.10 USD ) +  0.
 
 ## What I would improve with more time
 
+ with time i would improve following things
+ - seperate cicd for application deployment and terraform infrastructure deployment
+ - Use kubernetes services for application deployment like EKS
+ - use docker image vulnerability scanning tool like trivy
+ - Use private VPC network
+
 ## AI prompts used
+
+Used AI for 
+- commands correction, 
+- script correction 
+- some part of terraform code generation.
+- documentation
