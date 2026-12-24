@@ -58,7 +58,7 @@ git push -u origin main
    - Push image to Amazon ECR
    - Deploy application to EC2 using SSM
 7. Once the Jenkins pipeline turns green, access the deployed application using the EC2 public IP and application port provided in Terraform output.
- Example :
+ 
  ```bash
   http://<ec2-public-ip>:5000/health
   http://<ec2-public-ip>:5000/orders
