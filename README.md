@@ -72,6 +72,45 @@ git push -u origin main
 
 ## Estimated monthly cost if left running
 
+EC2 Instance:
+1 instances x 0.0104 USD On Demand hourly cost x 730 hours in a month = 7.592000 USD
+On-Demand instances (monthly): 7.592000 USD
+
+Cloudwatch:
+
+Metrics:
+
+Tiered price for: 1 metrics
+1 metrics x 0.30 USD = 0.30 USD
+Total tier cost = 0.30 USD (Metrics cost (includes custom metrics))
+CloudWatch Metrics cost (monthly): 0.30 USD
+
+Logs:
+
+1 GB x 0.50 USD = 0.50 USD
+Standard Logs Data Ingested cost: 0.50 USD
+1.00 GB per month x 0.15 Storage compression factor x 1 Logs retention factor x 0.03 USD = 0.0045 USD
+0.50 USD + 0.0045 USD = 0.5045 USD
+CloudWatch Logs Ingested and Storage cost (monthly): 0.50 USD
+
+Alarm:
+
+1 alarm metrics x 0.10 USD = 0.10 USD (Standard Resolution Alarms cost)
+CloudWatch  Alarms cost (monthly): 0.10 USD
+
+SNS:
+
+Tiered price for: 100 calls
+100 calls x 0.00 USD = 0.00 USD
+Total tier cost = 0.00 USD (EMAIL/EMAIL-JSON Notifications cost)
+SNS Requests and Notifications cost (monthly): 0.00 USD
+
+IAM:
+AWS IAM is free
+
+Total AWS Monthly cost : 7.592000 USD +  (0.30 USD + 0.50 USD + 0.10 USD ) +  0.00 USD = 8.492 USD
+
+
 ## What I would improve with more time
 
 ## AI prompts used
