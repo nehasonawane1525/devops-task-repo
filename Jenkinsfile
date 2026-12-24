@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     environment {
-        AWS_ACCOUNT_ID="194493795008"
+        AWS_ACCOUNT_ID="<aws-account-id>"
         IMAGE_REPO_NAME="orders-service-app"
-        EC2_INSTANCE_ID = 'i-03ef0b65e8be7f282'
+        EC2_INSTANCE_ID = '<ec2-instance-id>'
         AWS_REGION      = 'us-east-1'
         APP_PORT = '5000'
     }
