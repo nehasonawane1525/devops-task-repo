@@ -66,8 +66,6 @@ git push -u origin main
 
 ## Decisions and trade-offs
 
-## Key Decisions and Trade-offs
-
 | Decision | Trade-off |
 |---|---|
 | Docker for application deployment | Requires Docker installation and additional resources. |
